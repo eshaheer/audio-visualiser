@@ -43,7 +43,7 @@ const iconForSocial = (id: SocialLinkItem['id']) => {
 export const SocialLinksBar: React.FC<SocialLinksBarProps> = ({ variant = 'compact' }) => {
   if (variant === 'cards') {
     return (
-      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {SOCIAL_LINKS.map((item) => (
           <li key={item.id}>
             <a

@@ -33,31 +33,13 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
   {
     id: 'github',
     label: 'GitHub',
-    handle: 'github.com/YOUR_USERNAME',
-    url: 'https://github.com/YOUR_USERNAME',
-  },
-  {
-    id: 'youtube',
-    label: 'YouTube',
-    handle: 'youtube.com/@YOUR_CHANNEL',
-    url: 'https://youtube.com/@YOUR_CHANNEL',
+    handle: 'eshaheer/audio-visualiser',
+    url: 'https://github.com/eshaheer/audio-visualiser',
   },
   {
     id: 'instagram',
     label: 'Instagram',
-    handle: '@YOUR_HANDLE',
-    url: 'https://instagram.com/YOUR_HANDLE',
-  },
-  {
-    id: 'twitter',
-    label: 'X / Twitter',
-    handle: '@YOUR_HANDLE',
-    url: 'https://x.com/YOUR_HANDLE',
-  },
-  {
-    id: 'discord',
-    label: 'Discord',
-    handle: 'Join Community',
-    url: 'https://discord.gg/YOUR_INVITE',
+    handle: '@mshaheersiddiqui',
+    url: 'https://www.instagram.com/mshaheersiddiqui',
   },
 ];
