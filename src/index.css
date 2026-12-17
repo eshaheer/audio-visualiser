@@ -2,195 +2,221 @@
 
 :root {
   color-scheme: dark;
+  --studio-bg: #14110f;
+  --studio-surface: #1b1714;
+  --studio-card: #221d19;
+  --studio-well: #100e0c;
+  --studio-border: rgba(243, 237, 226, 0.11);
+  --studio-border-strong: rgba(243, 237, 226, 0.22);
+  --studio-ivory: #f3ede2;
+  --studio-oat: #b4a897;
+  --studio-muted: #7f7466;
+  --studio-amber: #d97736;
+  --studio-gold: #e5a94e;
+  --studio-sage: #6ea87a;
+  --studio-crimson: #c94a38;
 }
 
-html, body, #root {
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    width: 100%;
+    background-color: var(--studio-bg);
+    color: var(--studio-ivory);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    min-height: 100dvh;
+    width: 100%;
+  }
+}
+
+.font-display {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Tactile Analog Workbench Surfaces */
+.workbench-panel {
+  background-color: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 235, 0.04),
+    0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.workbench-well {
+  background-color: var(--studio-well);
+  border: 1px solid rgba(243, 237, 226, 0.08);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.workbench-card {
+  background-color: var(--studio-card);
+  border: 1px solid var(--studio-border);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 235, 0.04);
+}
+
+/* Subtle tactile paper/grain texture */
+.studio-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Tactile Button Press Micro-interaction */
+.tactile-btn {
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tactile-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Accessible Focus Rings */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--studio-gold);
+  outline-offset: 2px;
+}
+
+/* Hardware Fader / Range Sliders (>= 44px touch target) */
+.studio-slider {
+  --slider-track-size: 6px;
+  --slider-thumb-size: 18px;
+  --slider-progress: 0%;
+  --slider-fill-color: var(--studio-amber);
+  --slider-track-color: rgba(243, 237, 226, 0.13);
+
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: 100%;
+  min-block-size: 44px;
   margin: 0;
   padding: 0;
-  width: 100%;
-  height: 100%;
-  background-color: #030712; /* Dark slate background */
-  color: #f3f4f6;
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.studio-slider:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.studio-slider::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border-radius: 50%;
+  background: #f5efe4;
+  border: 2.5px solid var(--slider-fill-color);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.studio-slider:not(:disabled):hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+.studio-slider::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border-radius: 999px;
+  background: var(--slider-track-color);
+}
+
+.studio-slider::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: 999px;
+  background: var(--slider-fill-color);
+}
+
+.studio-slider::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border-radius: 50%;
+  background: #f5efe4;
+  border: 2.5px solid var(--slider-fill-color);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* Native <dialog> scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(12, 10, 8, 0.72);
   overflow: hidden;
-  user-select: none;
+  overscroll-behavior: contain;
 }
 
-/* Premium Glassmorphic Classes */
-.glass-panel {
-  background: rgba(10, 10, 16, 0.65);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-}
-
-.glass-panel-interactive {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.glass-panel-interactive:hover {
-  background: rgba(15, 15, 24, 0.75);
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
-}
-
-.glass-input {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  color: #f3f4f6;
-  transition: all 0.15s ease;
-}
-
-.glass-input:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.15);
-}
-
-.glass-input:focus {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.3);
-  outline: none;
-}
-
-/* Custom Range Inputs (Sliders) */
-input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
-  background: transparent;
-  cursor: pointer;
-}
-
-input[type="range"]::-webkit-slider-runnable-track {
-  background: rgba(255, 255, 255, 0.1);
-  height: 4px;
-  border-radius: 2px;
-}
-
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  margin-top: -6px;
-  background-color: #ffffff;
-  height: 16px;
-  width: 16px;
-  border-radius: 50%;
-  box-shadow: 0 0 10px rgba(0,0,0,0.5);
-  transition: transform 0.1s ease;
-}
-
-input[type="range"]::-webkit-slider-thumb:hover {
-  transform: scale(1.25);
-}
-
-/* Premium sliders with dynamic gradient progress fills */
-.premium-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  background: transparent;
-  cursor: pointer;
-  height: 24px;
-  display: flex;
-  align-items: center;
-}
-
-.premium-slider::-webkit-slider-runnable-track {
+/* Subtle custom scrollbar */
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
   height: 6px;
-  border-radius: 3px;
-  background: linear-gradient(to right, var(--primary-color, #a855f7) var(--value-percent, 0%), rgba(255, 255, 255, 0.12) var(--value-percent, 0%));
-  transition: background 0.1s ease;
 }
 
-.premium-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  margin-top: -5px; /* Center 16px thumb on 6px track */
-  background-color: #ffffff;
-  border: 2px solid var(--primary-color, #a855f7);
-  height: 16px;
-  width: 16px;
-  border-radius: 50%;
-  box-shadow: 0 0 12px var(--primary-color, rgba(168, 85, 247, 0.6));
-  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.premium-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.4);
-  background-color: var(--primary-color, #a855f7);
-  border-color: #ffffff;
-  box-shadow: 0 0 20px var(--primary-color, rgba(168, 85, 247, 0.9));
-}
-
-/* Firefox support for premium slider progress fills */
-.premium-slider::-moz-range-track {
-  height: 6px;
-  border-radius: 3px;
-  background: linear-gradient(to right, var(--primary-color, #a855f7) var(--value-percent, 0%), rgba(255, 255, 255, 0.12) var(--value-percent, 0%));
-}
-
-.premium-slider::-moz-range-thumb {
-  background-color: #ffffff;
-  border: 2px solid var(--primary-color, #a855f7);
-  height: 16px;
-  width: 16px;
-  border-radius: 50%;
-  box-shadow: 0 0 12px var(--primary-color, rgba(168, 85, 247, 0.6));
-  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.premium-slider::-moz-range-thumb:hover {
-  transform: scale(1.4);
-  background-color: var(--primary-color, #a855f7);
-  border-color: #ffffff;
-}
-
-/* Custom Scrollbars for Control Panels */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-track {
+.studio-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 2px;
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(243, 237, 226, 0.15);
+  border-radius: 999px;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(243, 237, 226, 0.28);
 }
 
-/* Glow Effects */
-.glow-effect {
-  position: relative;
+/* Visually hidden utility for screen readers */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
 
-.glow-effect::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: 0 0 15px var(--glow-color, rgba(168, 85, 247, 0.4));
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: -1;
-  pointer-events: none;
+@keyframes rec-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
 }
 
-.glow-effect:hover::after {
-  opacity: 1;
+.animate-rec-pulse {
+  animation: rec-pulse 1.4s ease-in-out infinite;
 }
 
-/* Pulse animation for record indicator */
-@keyframes pulse-record {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.9); }
-}
-
-.animate-pulse-record {
-  animation: pulse-record 1.5s infinite ease-in-out;
+@media (prefers-reduced-motion: reduce) {
+  .animate-rec-pulse {
+    animation: none;
+  }
+  .tactile-btn {
+    transition: none;
+  }
 }
